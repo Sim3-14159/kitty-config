@@ -15,15 +15,16 @@ from kitty.tab_bar import (  # pyright: ignore[reportMissingImports]
 from kitty.utils import color_as_int  # pyright: ignore[reportMissingImports]
 
 
-CPU_CORES = os.cpu_count() or 1
+#CPU_CORES = os.cpu_count() or 1
 
 
 def _draw_right_status(screen: Screen) -> int:
     # Text or info you want to display on the far right
-    load1minute = os.getloadavg()[0]
-    approxCPUpercentage = int(load1minute / CPU_CORES * 100)
+    #load1minute = os.getloadavg()[0]
+    #approxCPUpercentage = int(load1minute / CPU_CORES * 100)
 
-    right_text = f" ~{approxCPUpercentage}% {time.strftime(' %-I:%M')} "
+    # right_text = f" ~{approxCPUpercentage}% {time.strftime(' %-I:%M')} "
+    right_text = time.strftime(' %-I:%M') + " "
 
     right_length = len(right_text)
 
